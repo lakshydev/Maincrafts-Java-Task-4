@@ -90,16 +90,43 @@
             padding: 30px;
             font-style: italic;
         }
+
+        .logout-btn {
+            background-color: #d63031; /* Professional Crimson Red */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: #b32424;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
     </style>
 </head>
 <body>
 
 <div class="dashboard-container">
+
     <div class="header-section">
-        <h2>Contact Management Dashboard</h2>
-        <button class="refresh-btn" onclick="fetchContacts()">🔄 Refresh Data</button>
+        <h2>Submitted Contacts Log</h2>
+        <div class="button-group">
+            <button class="refresh-btn" onclick="loadContacts()">🔄 Refresh List</button>
+            <button class="logout-btn" onclick="handleLogout()">🚪 Logout</button>
+        </div>
     </div>
 
+    <div class="table-responsive">
     <table>
         <thead>
         <tr>
@@ -113,7 +140,7 @@
         </tbody>
     </table>
 </div>
-
+</div>
 <script>
     // Function to fetch JSON array from Spring Boot API
     async function fetchContacts() {
@@ -163,6 +190,17 @@
 
     // Load data automatically when the page loads
     window.onload = fetchContacts;
+    // Function to submit a POST request to Spring Security's built-in logout endpoint
+    function handleLogout() {
+        if (confirm("Are you sure you want to log out of the admin panel?")) {
+            // Create a temporary hidden form to securely post to /logout
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/logout';
+            document.body.appendChild(form);
+            form.submit();
+        }
+    }
 </script>
 
 </body>
